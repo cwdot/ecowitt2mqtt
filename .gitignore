@@ -8,3 +8,9 @@ __pycache__
 coverage.xml
 dist
 tags
+
+# general
+*.env
+
+# python
+*.pyc

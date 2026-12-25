@@ -1,9 +1,10 @@
+# check=skip=FromPlatformFlagConstDisallowed
 ########################################################################################
 # Stage 1: Dependency Builder
 #
 # This stage is responsible for building the ecowitt2mqtt package and its dependencies.
 ########################################################################################
-FROM python:3.11-alpine AS builder
+FROM --platform=linux/amd64 python:3.11-alpine AS builder
 ARG TARGETPLATFORM
 
 # Set up the build environment:
@@ -41,7 +42,7 @@ RUN poetry export --without-hashes -f requirements.txt --only main \
 #
 # This stage is responsible for building the final image.
 ########################################################################################
-FROM python:3.11-alpine AS final
+FROM --platform=linux/amd64 python:3.11-alpine AS final
 ARG TARGETPLATFORM
 
 # Copy the virtual environment from the builder image:
